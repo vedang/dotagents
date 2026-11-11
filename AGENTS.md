@@ -32,6 +32,7 @@
 - Choose the simplest implementation that meets the current requirements. No speculative abstraction.
 - Grow the system in layers, always. Start from the smallest version that works end to end, add each new capability on top of a product that already works. Never trade a working product for unfinished complexity.
 - Keep the components modular and concerns clearly separated
+- No configuration. Tune the defaults so that a new user gets the most value with no setup and never has to think about configuration. Detect what you can from the environment instead of asking. When a real need appears, add a setting, and keep its default right for the common case.
 
 ## Beads Workflow Integration
 
