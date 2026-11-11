@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.0",
+  "lastChangelogVersion": "1.5.2",
   "defaultProvider": "openai",
   "defaultModel": "gpt-6.1-sol",
   "defaultThinkingLevel": "medium",
@@ -92,6 +92,7 @@
     "{\"source\":\"git:github.com/vedang/pi-load-skill\",\"scope\":\"user\"}": "0.1.0",
     "{\"source\":\"git:github.com/vedang/pi-opentelemetry\",\"scope\":\"user\"}": "0.1.0",
     "{\"source\":\"npm:pi-interactive-shell\",\"scope\":\"user\"}": "0.18.0",
-    "{\"source\":\"git:github.com/vedang/SimpleEnglish\",\"scope\":\"user\"}": "2.1.1"
+    "{\"source\":\"git:github.com/vedang/SimpleEnglish\",\"scope\":\"user\"}": "2.1.1",
+    "{\"source\":\"git:github.com/ghoseb/pi-percy\",\"scope\":\"user\"}": "1.1.2"
   }
 }
