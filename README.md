@@ -62,7 +62,6 @@ Source of truth: [`pi-settings.json`](pi-settings.json) and [`pi-models.json`](p
 | `chrome-cdp-skill` | `git:github.com/vedang/chrome-cdp-skill` | Attaches to open local Chrome tabs over CDP with explicit pre-connection approval. |
 | `pi-adr` | `git:github.com/vedang/pi-adr` | Workflow and Bun CLI for drafting, superseding, linking, and validating Architecture Decision Records. |
 | `pi-exa` | `git:github.com/vedang/pi-exa` | Web search (`exa_search`) and URL content extraction (`exa_contents`) via Exa. |
-| `pi-progress-bar` | `git:github.com/vedang/pi-progress-bar` | Passive task board (`/progress`) and footer widget backed by Jev verification and tool evidence. |
 | `shaping-skills` | `git:github.com/vedang/shaping-skills` | Ryan Singer's Shape Up workflow packaged for Pi (`framing-doc`, `shaping`, `breadboarding`, `breadboard-reflection`, `kickoff-doc`). |
 | `pi-interactive-shell` | `npm:pi-interactive-shell` | Full PTY and xterm emulation for interactive CLIs and background Pi sessions (`/spawn`, `/attach`, `/dismiss`). |
 | `pi-intercom` | `npm:pi-intercom` | Local Unix-socket messaging between running Pi sessions (`/intercom`, `/intercom-id`). |
@@ -121,6 +120,7 @@ Available at runtime through the active packages in [`pi-settings.json`](pi-sett
 
 ### Inactive / reference directories
 
+- [`pi-progress-bar`](https://github.com/vedang/pi-progress-bar) — Inactive package for a passive task board (`/progress`) and footer widget backed by Jev verification and tool evidence.
 - [`specific_skills/`](specific_skills/) — Domain-specific skills (Cloudflare, Stripe, `web-perf`, `mck-consult`) kept outside `skills/` so they do not load into every session.
 - [`pi-extensions/`](pi-extensions/), [`agents/`](agents/), [`chains/`](chains/) — Archived local extensions, subagent role cards, and chains not currently symlinked into `~/.pi/agent/`.
 - [`claude/`](claude/) — Claude Code configuration surface (`CLAUDE.md` symlinked to `AGENTS.md`, `settings.json`, and skills); see [`docs/install-claude.md`](docs/install-claude.md).
