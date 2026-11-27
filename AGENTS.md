@@ -19,6 +19,10 @@
 - Use `jj` for version control. Always try a `jj` command first. Fallback to `git` only and only if the `jj` command does not work.
 - Keep each logical task in its own commit.
 - Before starting a new task, ensure you are working in a fresh `jj` change. After finishing a task, describe it with a conventional-commits message and create a new change before the next task.
+- Commit subjects are release notes. Write the subject of a `feat` or `fix` commit for the person who uses the software: name the command, flag, or file that they touch, and say what changes for them. Put the mechanism in the body.
+  - Weak: `feat(store): bring PostgreSQL to compact schema 13`
+  - Good: `feat(store): use a shared PostgreSQL index with all local index features`
+- Use `feat` and `fix` only for changes that a user can see. Use `refactor`, `test`, `docs`, `build`, or `chore` for the rest. Mark a breaking change with `!` and state the required action in the body.
 
 ## Main Agent Responsibilities
 
