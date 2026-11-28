@@ -68,22 +68,6 @@
     ],
     "hermes_agent_skills": "~/src/NousResearch/hermes-agent/hermes-agent.root"
   },
-  "subagents": {
-    "agentOverrides": {
-      "scout": {
-        "model": "openai/gpt-6-luna",
-        "thinking": "low"
-      },
-      "worker": {
-        "model": "openai/gpt-6.1-sol",
-        "thinking": "medium"
-      },
-      "reviewer": {
-        "model": "openai/gpt-6.1-sol",
-        "thinking": "high"
-      }
-    }
-  },
   "deviceId": "ecbc965b-825e-4f46-8904-30e9a06d5e30",
   "extensionChangelogVersions": {
     "{\"source\":\"git:github.com/ghoseb/pi-damage-control\",\"scope\":\"user\"}": "0.11.2",
