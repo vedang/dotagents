@@ -48,7 +48,6 @@
     "git:github.com/vedang/pi-opentelemetry",
     "git:github.com/vedang/shaping-skills",
     "npm:pi-interactive-shell",
-    "npm:pi-intercom",
     "git:github.com/vedang/SimpleEnglish",
     "git:github.com/ghoseb/pi-percy"
   ],
