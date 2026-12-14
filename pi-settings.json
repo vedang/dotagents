@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "openai",
   "defaultModel": "gpt-6.2-sol",
   "defaultThinkingLevel": "medium",
@@ -18,7 +18,8 @@
     "openai/gpt-6-luna",
     "moonshotai/kimi-k3.1-pro-highspeed",
     "zai/glm-5.4",
-    "zai/glm-5.3-highspeed"
+    "zai/glm-5.3-highspeed",
+    "openai/gpt-6.3-astra"
   ],
   "compaction": {
     "enabled": true,
