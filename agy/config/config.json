@@ -1,0 +1,10 @@
+{
+  "plugins": {
+    "simple-english": {
+      "enabled": true
+    },
+    "swarm": {
+      "enabled": true
+    }
+  }
+}

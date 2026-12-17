@@ -1,42 +1,19 @@
 # Installing this harness configuration for Claude Code
 
-This repo carries my harness configuration for multiple coding agents. The
-`claude/` directory holds the Claude Code surface. Everything that can be
-shared with other harnesses (pi, codex) is a relative symlink back to the
-shared files at the repo root; only genuinely Claude-specific files are real
-files.
+Follow the [Claude and Agy setup](../README.md#claude-code-and-agy) for the
+current profile. `claude/CLAUDE.md` imports the shared `AGENTS.md`.
+`claude/settings.json` selects the model, sets compaction windows, runs Rex
+at session start and enables the Simple English and Percy plugins.
+Use `/status` and `/plugins` to check the result in Claude Code.
 
-## Layout
+## Optional files
 
-```
-claude/
-├── CLAUDE.md          -> ../AGENTS.md (shared global instructions)
-├── settings.json      Claude Code settings: output style, hooks, statusline, permissions
-├── statusline.sh      Status line script (model | dir | jj/git | context %)
-├── hooks/
-│   └── notify.sh      Terminal notification on Stop/Notification events
-├── agents/            Subagent role cards (claude frontmatter: tools, model)
-│   ├── scout.md  planner.md  plan-reviewer.md  worker.md
-│   ├── reviewer.md  researcher.md  context-builder.md  multimodal.md
-└── skills/
-    ├── handoff/       /handoff — draft a context-transfer prompt for a new session
-    └── docx, pdf, pptx, xlsx, skill-creator,
-        impeccable, mck-consult, tufte-viz   -> ../../skills/* (shared)
-```
+The current settings do not activate the old status line or notification
+scripts. To use the optional role cards, skills, scripts or shared prompts,
+back up and move aside any existing destinations first. Link only the
+items you want:
 
-## Setup
-
-Clone the repo (if not already present) and symlink the Claude surfaces into
-`~/.claude`. Do **not** symlink `~/.claude` itself — Claude Code keeps mutable
-state there (sessions, todos, auto-memory).
-
-```sh
-git clone https://github.com/vedang/agents ~/.config/agents
-mkdir -p ~/.claude
-
-# Back up anything you already have at these paths first.
-ln -s ~/.config/agents/claude/CLAUDE.md      ~/.claude/CLAUDE.md
-ln -s ~/.config/agents/claude/settings.json  ~/.claude/settings.json
+```fish
 ln -s ~/.config/agents/claude/agents         ~/.claude/agents
 ln -s ~/.config/agents/claude/skills         ~/.claude/skills
 ln -s ~/.config/agents/claude/hooks          ~/.claude/hooks
@@ -44,41 +21,8 @@ ln -s ~/.config/agents/claude/statusline.sh  ~/.claude/statusline.sh
 ln -s ~/.config/agents/prompts               ~/.claude/commands
 ```
 
-Notes on each link:
-
-- `CLAUDE.md` — global user memory; resolves to the shared `AGENTS.md`
-  (jj workflow, planning folders, quality gates, delegation rules, tagref).
-  The pi-specific section at the bottom is inert for Claude.
-- `settings.json` — sets the built-in **Explanatory** output style (replaces
-  `pi-extensions/explanatory-output-style.ts`), always-on thinking, the
-  statusline command, the notification hooks, and a permission allowlist for
-  read-only `jj`/`git` and `make` gates. Hook and statusline paths point at
-  `~/.claude/...`, which the links above resolve into this repo.
-- `agents` — role cards ported from `agents/*.md`. Frontmatter is
-  Claude-specific (`tools:` use Claude tool names; `model:` uses
-  haiku/sonnet/opus/inherit tiers). The `*.chain.md` chain files are
-  deliberately not ported (unused).
-- `skills` — `handoff` plus symlinks to the shared document skills. Skills
-  double as slash commands in Claude Code (`/handoff`, `/pdf`, ...).
-- `commands` — the shared `prompts/` templates work as Claude custom
-  commands as-is (`/sharpen-communication`). Both harnesses understand
-  `$ARGUMENTS`.
-
-`APPEND_SYSTEM.md` (pi appends it to the system prompt) has no direct Claude
-equivalent and its delegation playbook is already covered by the Subagent
-sections of `AGENTS.md`; nothing to link.
-
-## Verify
-
-1. `claude` in any repo, then:
-   - `/status` — confirm settings loaded, output style `Explanatory`.
-   - `/agents` — the eight role cards should list under "Personal agents".
-   - `/handoff test` and `/sharpen-communication test` — slash commands resolve.
-   - The status line should show `model | dir | jj:<change> | ctx:N%`.
-2. Trigger a permission prompt or let a turn finish — your terminal
-   (Ghostty/iTerm2/WezTerm/Kitty) should show a native notification from
-   `hooks/notify.sh`.
-3. `claude doctor` for a general health check.
+To run a script, also register it in your local settings. The tables below
+describe possible mappings, not the list of enabled plugins.
 
 ## What replaces the pi packages
 

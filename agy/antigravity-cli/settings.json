@@ -1,0 +1,14 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "model": "Gemini 4 Neon (Medium)",
+  "permissions": {
+    "deny": [
+      "read_file(.env*)",
+      "read_file(**/*.pem)",
+      "read_file(**/*.key)",
+      "read_file(secrets/)",
+      "command(env)",
+      "command(printenv)"
+    ]
+  }
+}

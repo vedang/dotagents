@@ -1,195 +1,49 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "permissions": {
-    "allow": [
-      "Bash(jj st:*)",
-      "Bash(jj log:*)",
-      "Bash(jj diff:*)",
-      "Bash(jj show:*)",
-      "Bash(jj new:*)",
-      "Bash(jj desc:*)",
-      "Bash(jj split:*)",
-      "Bash(git status:*)",
-      "Bash(git log:*)",
-      "Bash(git diff:*)",
-      "Bash(git show:*)",
-      "Bash(make format:*)",
-      "Bash(make check:*)",
-      "Bash(make test:*)"
-    ],
-    "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(**/secrets/**)"
-    ]
-  },
-  "model": "fable[1m]",
+  "model": "fable",
   "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/notify.sh"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/nejo/Library/Application Support/Wel/hooks/wel-cc-hook.sh\" heartbeat"
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/nejo/Library/Application Support/Wel/hooks/wel-cc-hook.sh\" stop"
-          }
-        ]
-      }
-    ],
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "\"/Users/nejo/Library/Application Support/Wel/hooks/wel-cc-hook.sh\" start"
-          }
-        ]
-      },
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash '/Users/nejo/.claude/hooks/herdr-agent-state.sh' session",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/notify.sh"
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/simplify-auto.sh"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/nejo/Library/Application Support/Wel/hooks/wel-cc-hook.sh\" turn_end"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/nejo/Library/Application Support/Wel/hooks/wel-cc-hook.sh\" turn_start"
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
     ]
   },
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh"
-  },
   "enabledPlugins": {
-    "adr@pi-adr": true,
-    "autoresearch@pi-autoresearch": true,
-    "caveman@caveman": false,
-    "chrome-cdp@chrome-cdp-skill": true,
-    "dafny-estimation@dafny-estimation": false,
-    "humanizer@humanizer": false,
-    "unravel-proposal-creator@unravel-proposal-creator": true,
-    "visual-explainer@visual-explainer-marketplace": true,
-    "watcher@pi-watcher": true
+    "simple-english@simple-english": true,
+    "percy@percy-local": true
   },
   "extraKnownMarketplaces": {
-    "caveman": {
+    "simple-english": {
       "source": {
         "source": "github",
-        "repo": "vedang/caveman"
+        "repo": "vedang/SimpleEnglish"
       }
     },
-    "chrome-cdp-skill": {
+    "percy-local": {
       "source": {
-        "source": "github",
-        "repo": "vedang/chrome-cdp-skill"
-      }
-    },
-    "dafny-estimation": {
-      "source": {
-        "source": "github",
-        "repo": "unravel-team/dafny-estimation"
-      }
-    },
-    "humanizer": {
-      "source": {
-        "source": "github",
-        "repo": "vedang/humanizer"
-      }
-    },
-    "pi-adr": {
-      "source": {
-        "source": "github",
-        "repo": "vedang/pi-adr"
-      }
-    },
-    "pi-autoresearch": {
-      "source": {
-        "source": "github",
-        "repo": "vedang/pi-autoresearch"
-      }
-    },
-    "pi-watcher": {
-      "source": {
-        "source": "github",
-        "repo": "vedang/pi-watcher"
-      }
-    },
-    "rote-skills": {
-      "source": {
-        "source": "github",
-        "repo": "vedang/rote-skills"
-      }
-    },
-    "unravel-proposal-creator": {
-      "source": {
-        "source": "github",
-        "repo": "unravel-team/unravel-proposal-creator"
-      }
-    },
-    "visual-explainer-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "nicobailon/visual-explainer"
+        "source": "directory",
+        "path": "/Users/vedang/.local/share/claude-percy/marketplace"
       }
     }
   },
-  "outputStyle": "Explanatory",
-  "alwaysThinkingEnabled": true,
-  "effortLevel": "high",
-  "tui": "fullscreen",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 400000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 400000
+    }
+  },
   "skipDangerousModePermissionPrompt": true,
-  "theme": "auto"
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Publishing with `thing push` or `npx @unravel-tech/thing push` to usething.ai at private or team visibility is allowed: it is the user's own artifact host. Public visibility still needs the user's explicit request (added by `thing setup claude`)"
+    ]
+  }
 }

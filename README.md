@@ -18,6 +18,45 @@ ln -s ~/.config/agents/prompts ~/.pi/agent/prompts
 ln -s ~/.config/agents/skills ~/.pi/agent/skills
 ```
 
+## Claude Code and Agy
+
+[`claude/`](claude/) holds Claude Code settings and an import of the shared `AGENTS.md`.
+[`agy/`](agy/) follows the layout under `~/.gemini/`. The plugin lists do not install plugins.
+Check the local Percy marketplace path and the Rex hook before use.
+Review Claude's permission prompt and publishing rules, and Agy's access outside the workspace.
+See [optional Claude files](docs/install-claude.md) for role cards and scripts.
+
+Keep account files, installed skills and plugins, and session data outside this repo.
+The mirror omits Claude's generated `autoMode.environment`, Agy's command approvals and
+trusted workspaces, and the empty `mcp_config.json`. Never link either home directory.
+
+Close both apps. Back up existing files outside the repo. Move the two Markdown
+files aside before linking them. Run this in fish with `jq` installed:
+
+```fish
+set repo ~/.config/agents
+mkdir -p ~/.claude ~/.gemini/config/rules ~/.gemini/antigravity-cli
+ln -s $repo/claude/CLAUDE.md ~/.claude/CLAUDE.md
+ln -s $repo/agy/config/rules/no-secrets.md ~/.gemini/config/rules/no-secrets.md
+
+function sync_agent_json -a source target
+    if not test -e $target
+        cp -n $source $target
+        return
+    end
+    set -l tmp (mktemp "$target.XXXXXX"); or return 1
+    jq -s '.[0] * .[1]' $target $source >$tmp; and mv $tmp $target
+end
+sync_agent_json $repo/claude/settings.json ~/.claude/settings.json
+sync_agent_json $repo/agy/config/config.json ~/.gemini/config/config.json
+sync_agent_json $repo/agy/antigravity-cli/settings.json ~/.gemini/antigravity-cli/settings.json
+```
+
+For later updates, run the `set`, function and three sync calls again.
+The merge keeps local fields that the repo omits. Repo values replace matching
+settings, including entire lists. Review local changes before you copy individual
+settings back. Do not copy live JSON files into the repo wholesale.
+
 ## Current Pi runtime profile
 
 Source of truth: [`pi-settings.json`](pi-settings.json) and [`pi-models.json`](pi-models.json).
@@ -123,5 +162,4 @@ Available at runtime through the active packages in [`pi-settings.json`](pi-sett
 - [`pi-progress-bar`](https://github.com/vedang/pi-progress-bar) — Inactive package for a passive task board (`/progress`) and footer widget backed by Jev verification and tool evidence.
 - [`specific_skills/`](specific_skills/) — Domain-specific skills (Cloudflare, Stripe, `web-perf`, `mck-consult`) kept outside `skills/` so they do not load into every session.
 - [`pi-extensions/`](pi-extensions/), [`agents/`](agents/), [`chains/`](chains/) — Archived local extensions, subagent role cards, and chains not currently symlinked into `~/.pi/agent/`.
-- [`claude/`](claude/) — Claude Code configuration surface (`CLAUDE.md` symlinked to `AGENTS.md`, `settings.json`, and skills); see [`docs/install-claude.md`](docs/install-claude.md).
 - [`scripts/`](scripts/) — Weekly local session analysis scripts; see [`scripts/README.md`](scripts/README.md).
