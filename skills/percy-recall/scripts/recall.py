@@ -70,6 +70,17 @@ def page(text, start, byte_limit, line_limit):
     return {'text': text[start:end], 'next': end if end < len(text) else None}
 
 
+def step_range(value):
+    match = re.fullmatch(r'([0-9]*)-([0-9]*)', value)
+    if not match or value == '-':
+        raise argparse.ArgumentTypeError('expected N-M, N-, or -M with ASCII decimal digits')
+    start = int(match[1] or '0')
+    end = int(match[2]) if match[2] else None
+    if end is not None and start > end:
+        raise argparse.ArgumentTypeError('range ends before it starts')
+    return start, end
+
+
 def lookup(args):
     path = target(args.transcript)
     is_page = args.command == 'page'
@@ -85,7 +96,10 @@ def lookup(args):
         pattern = re.compile(re.escape(args.literal), re.I)
     matches = []
     skip = args.offset
+    start, end = (0, None) if is_page else args.range
     for i, kind, text in visible(path):
+        if i < start or (end is not None and i > end):
+            continue
         if is_page and not args.handle.startswith(f'{i}:'):
             continue
         hit = pattern.search(text) if pattern else None
@@ -123,6 +137,9 @@ def main():
             cmd.add_argument('--first-page', action='store_true')
         if name == 'page':
             cmd.add_argument('handle')
+        else:
+            cmd.add_argument('--range', type=step_range, default=(0, None),
+                             help='inclusive step indices: N-M, N-, or -M')
         if name != 'catalog':
             cmd.add_argument('--max-bytes', type=int, default=8000)
             cmd.add_argument('--max-lines', type=int, default=150)
